@@ -24,8 +24,8 @@
       margin-bottom: 40px;
     }
     h1 {
-      font-size: 1.8rem;
-      letter-spacing: 0.25em;
+      font-size: 1.6rem;
+      letter-spacing: 0.2em;
       font-weight: 600;
       margin: 0 0 8px 0;
     }
@@ -49,6 +49,7 @@
       height: auto;
       border-radius: 8px;
       display: block;
+      background: #000;
     }
     .caption {
       margin-top: 14px;
@@ -57,6 +58,27 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+    }
+    /* 制作諸元（スペック表）のスタイル */
+    .specs {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #2a2a35;
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      row-gap: 6px;
+      column-gap: 12px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+    .spec-label {
+      color: #6e6e7a;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .spec-value {
+      color: #c8c8d4;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
     footer {
       margin-top: auto;
@@ -74,21 +96,55 @@
     <p class="subtitle">AI VISUALS &amp; EXPERIMENTAL ARCHIVE</p>
   </header>
 
-  <!-- 1つ目（マウスを乗せると再生・離すと停止） -->
+  <!-- 1つ目の映像：AWAKENING -->
   <main class="showcase">
     <video class="hover-play" src="video_1.mp4" loop muted playsinline controls preload="metadata"></video>
     <div class="caption">
       <span>AWAKENING // Prototype 01</span>
       <span>10s Loop</span>
     </div>
+    <!-- 制作諸元（右側の — を書き換えて入力） -->
+    <div class="specs">
+      <div class="spec-label">MODEL</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">WORKFLOW</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">RESOLUTION</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">DATE</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">NOTE</div>
+      <div class="spec-value">—</div>
+    </div>
   </main>
 
-  <!-- 2つ目（マウスを乗せると再生・離すと停止） -->
+  <!-- 2つ目の映像：MECHA CORY -->
   <section class="showcase" style="margin-top: 24px;">
     <video class="hover-play" src="video_2.mp4" loop muted playsinline controls preload="metadata"></video>
     <div class="caption">
       <span>MECHA CORY // Prototype 02</span>
       <span>10s Loop</span>
+    </div>
+    <!-- 制作諸元（右側の — を書き換えて入力） -->
+    <div class="specs">
+      <div class="spec-label">MODEL</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">WORKFLOW</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">RESOLUTION</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">DATE</div>
+      <div class="spec-value">—</div>
+
+      <div class="spec-label">NOTE</div>
+      <div class="spec-value">—</div>
     </div>
   </section>
 
@@ -97,10 +153,14 @@
   </footer>
 
   <script>
-    // マウスを乗せたときだけ1枚ずつ再生し、離したら一時停止する仕掛け
-    document.querySelectorAll('.hover-play').forEach(video => {
-      video.addEventListener('mouseenter', () => video.play());
-      video.addEventListener('mouseleave', () => video.pause());
+    const videos = document.querySelectorAll('.hover-play');
+    videos.forEach(video => {
+      video.addEventListener('mouseenter', () => {
+        video.play().catch(() => {});
+      });
+      video.addEventListener('mouseleave', () => {
+        video.pause();
+      });
     });
   </script>
 
