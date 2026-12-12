@@ -5,12 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CORYWORKS LAB</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
     body {
       margin: 0;
-      padding: 40px 20px;
-      background-color: #0d0d10;
-      color: #e0e0e0;
-      font-family: 'Helvetica Neue', Arial, sans-serif;
+      padding: 48px 20px;
+      background-color: #0b0b0f;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -18,13 +21,13 @@
     }
     header {
       text-align: center;
-      margin-bottom: 32px;
+      margin-bottom: 40px;
     }
     h1 {
       font-size: 1.8rem;
       letter-spacing: 0.25em;
+      font-weight: 600;
       margin: 0 0 8px 0;
-      color: #ffffff;
     }
     p.subtitle {
       font-size: 0.85rem;
@@ -65,11 +68,13 @@
   </style>
 </head>
 <body>
+
   <header>
     <h1>CORYWORKS LAB</h1>
     <p class="subtitle">AI VISUALS &amp; EXPERIMENTAL ARCHIVE</p>
   </header>
 
+  <!-- 1つ目（看板作品：最初から自動再生） -->
   <main class="showcase">
     <video src="video_1.mp4" autoplay loop muted playsinline controls></video>
     <div class="caption">
@@ -78,8 +83,9 @@
     </div>
   </main>
 
+  <!-- 2つ目（マウスを乗せると再生・離すと停止） -->
   <section class="showcase" style="margin-top: 24px;">
-    <video src="video_2.mp4" autoplay loop muted playsinline controls></video>
+    <video class="hover-play" src="video_2.mp4" loop muted playsinline controls preload="metadata"></video>
     <div class="caption">
       <span>MECHA CORY // Prototype 02</span>
       <span>10s Loop</span>
@@ -89,5 +95,14 @@
   <footer>
     &copy; CORYWORKS LAB
   </footer>
+
+  <script>
+    // マウスを乗せたときだけ再生し、離したら一時停止する仕掛け
+    document.querySelectorAll('.hover-play').forEach(video => {
+      video.addEventListener('mouseenter', () => video.play());
+      video.addEventListener('mouseleave', () => video.pause());
+    });
+  </script>
+
 </body>
 </html>
