@@ -74,9 +74,9 @@
     <p class="subtitle">AI VISUALS &amp; EXPERIMENTAL ARCHIVE</p>
   </header>
 
-  <!-- 1つ目（看板作品：最初から自動再生） -->
+  <!-- 1つ目（マウスを乗せると再生・離すと停止） -->
   <main class="showcase">
-    <video src="video_1.mp4" autoplay loop muted playsinline controls></video>
+    <video class="hover-play" src="video_1.mp4" loop muted playsinline controls preload="metadata"></video>
     <div class="caption">
       <span>AWAKENING // Prototype 01</span>
       <span>10s Loop</span>
@@ -97,7 +97,7 @@
   </footer>
 
   <script>
-    // マウスを乗せたときだけ再生し、離したら一時停止する仕掛け
+    // マウスを乗せたときだけ1枚ずつ再生し、離したら一時停止する仕掛け
     document.querySelectorAll('.hover-play').forEach(video => {
       video.addEventListener('mouseenter', () => video.play());
       video.addEventListener('mouseleave', () => video.pause());
